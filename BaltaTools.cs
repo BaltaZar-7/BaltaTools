@@ -163,11 +163,13 @@ namespace BaltaTools
 
         public override void OnSceneWasUnloaded(int buildIndex, string sceneName)
         {
-            ImprovisedToolsRegistry.ResetCache();
+            // Keep the caches: the getters already treat a destroyed object as missing,
+            // and clearing them here forced full GearItem scans on the next inventory open
+            //ImprovisedToolsRegistry.ResetCache();
             //SplittingAxeRegistry.ResetCache();
-            ImprovisedPrybarRegistry.ResetCache();
-            SurvivalHatchetRegistry.ResetCache();
-            DebugHelper.Log($"[BaltaTools] Scene unloaded ({sceneName}), registry caches deleted.");
+            //ImprovisedPrybarRegistry.ResetCache();
+            //SurvivalHatchetRegistry.ResetCache();
+            DebugHelper.Log($"[BaltaTools] Scene unloaded ({sceneName}).");
         }
     }
 }
