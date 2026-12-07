@@ -54,6 +54,13 @@ namespace BaltaTools
                 return _survivalHatchetGameObject;
             }
 
+            GearItem knownGearItem = GearPrefabCache.Find(SurvivalHatchetName);
+            if (knownGearItem != null)
+            {
+                Initialize(knownGearItem);
+                return knownGearItem.gameObject;
+            }
+
             Il2CppArrayBase<GearItem>allGearItems = Resources.FindObjectsOfTypeAll<GearItem>();
 
             GameObject firstFound = null;

@@ -31,6 +31,21 @@ namespace BaltaTools
                 return cache;
             }
 
+            // Use the prefab GearItem.Awake already saw, instead of scanning every loaded object
+            GearItem knownGearItem = GearPrefabCache.Find(prefabName);
+            if (knownGearItem != null)
+            {
+                ToolsItem knownToolsItem = knownGearItem.gameObject.GetComponent<ToolsItem>();
+                if (knownToolsItem == null)
+                {
+                    knownToolsItem = knownGearItem.gameObject.AddComponent<ToolsItem>();
+                }
+                ConfigureAsTool(knownToolsItem);
+                knownGearItem.m_ToolsItem = knownToolsItem;
+                cache = knownToolsItem;
+                return cache;
+            }
+
             Il2CppArrayBase<GearItem> allGearItems = Resources.FindObjectsOfTypeAll<GearItem>();
 
             foreach (GearItem gearItem in allGearItems)
@@ -114,6 +129,9 @@ namespace BaltaTools
             toolsItem.m_AppearInStoryOnly = false;
         }
 
+        private static bool _sharpenInjected;
+        private static bool _cleanInjected;
+
         public static void EnsureInjected()
         {
             InjectSharpen();
@@ -129,7 +147,11 @@ namespace BaltaTools
                 return;
             }
 
+            // Already added this scene, skip the full Sharpenable scan
+            if (_sharpenInjected) return;
+
             Il2CppArrayBase<Sharpenable> allSharpenables = Resources.FindObjectsOfTypeAll<Sharpenable>();
+            _sharpenInjected = allSharpenables.Length > 0;
             foreach (Sharpenable sharpenable in allSharpenables)
             {
                 if (sharpenable == null) continue;
@@ -181,7 +203,11 @@ namespace BaltaTools
                 return;
             }
 
+            // Already added this scene, skip the full Cleanable scan
+            if (_cleanInjected) return;
+
             Il2CppArrayBase<Cleanable> allCleanables = Resources.FindObjectsOfTypeAll<Cleanable>();
+            _cleanInjected = allCleanables.Length > 0;
             foreach (Cleanable cleanable in allCleanables)
             {
                 if (cleanable == null) continue;
@@ -230,6 +256,8 @@ namespace BaltaTools
         {
             _improvisedSharpeningStoneSample = null;
             _improvisedRifleCleaningKitSample = null;
+            _sharpenInjected = false;
+            _cleanInjected = false;
         }
     }
 

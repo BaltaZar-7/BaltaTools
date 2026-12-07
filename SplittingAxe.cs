@@ -23,6 +23,13 @@ namespace BaltaTools
                 return _splittingAxeGameObject;
             }
 
+            GearItem knownGearItem = GearPrefabCache.Find(SplittingAxeName);
+            if (knownGearItem != null)
+            {
+                Initialize(knownGearItem);
+                return knownGearItem.gameObject;
+            }
+
             Il2CppArrayBase<GearItem>allGearItems = Resources.FindObjectsOfTypeAll<GearItem>();
 
             GameObject firstFound = null;

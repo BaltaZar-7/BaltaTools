@@ -22,6 +22,13 @@ namespace BaltaTools
                 return _prybarGameObject;
             }
 
+            GearItem knownGearItem = GearPrefabCache.Find(PrybarName);
+            if (knownGearItem != null)
+            {
+                Initialize(knownGearItem);
+                return knownGearItem.gameObject;
+            }
+
             Il2CppArrayBase<GearItem>allGearItems = Resources.FindObjectsOfTypeAll<GearItem>();
 
             GameObject firstFound = null;
